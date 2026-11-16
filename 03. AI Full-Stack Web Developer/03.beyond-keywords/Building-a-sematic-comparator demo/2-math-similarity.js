@@ -14,15 +14,12 @@ const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY })
   // if they point in the same direction, similarity is 1.0 (identical meaning)
   // if they are perpendicular (90 degree), similarity is 0.0 9unrelated
   // if they point in opposite directions, similarity is -1.0 (opposite meaning)
-
-
 // (A · B) / (‖A‖ × ‖B‖)
 function cosineSimilarity(vecA, vecB) {
     // 0.check if the vectors have the same length)
     if (vecA.length !== vecB.length) {
         throw new Error('vectors must have the same length')
     }
-
       //1. Dot product (muliply maching components and sum)
     let dotProduct = 0
     // 2. Magnitude (length of each vector)
@@ -42,10 +39,8 @@ function cosineSimilarity(vecA, vecB) {
    if (magnitudeA === 0 || magnitudeB === 0) {
     return 0;
    }
-
     return dotProduct / (magnitudeA * magnitudeB)
 }
-
   async function compareTexts() {
     const text1 = 'what is html in web development?';
     const text2 = 'what is hyper text markup language?'
@@ -73,7 +68,6 @@ function cosineSimilarity(vecA, vecB) {
            taskType: 'SEMANTIC_SIMILARITY', 
         },
     }) 
-
     const v1 = result1.embeddings[0].values
     const v2 = result2.embeddings[0].values
     const v3 = result3.embeddings[0].values
