@@ -1,9 +1,12 @@
+@'
 {
   "name": "02.rag-demo",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -21,3 +24,4 @@
     "mysql2": "^3.24.6"
   }
 }
+'@ | Set-Content -Path package.json -Encoding utf8
