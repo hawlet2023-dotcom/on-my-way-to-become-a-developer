@@ -45,11 +45,11 @@ export const ingestMysqlService = async text => {
     const embedding = await getDocumentEmbedding(chunk);
     await executeQuery(
       'INSERT INTO handbook_pages (content, embedding) VALUES (?, ?)',
-      [chunk, JSON.stringify(embedding)],
+      [chunk, JSON.stringify(embedding)], // recieves chunk then recives the json.stringify. convert javascript value in to json
     );
   }
 
-  return { chunkCount: chunks.length, store: 'mysql' };
+  return { chunkCount: chunks.length, store: 'mysql' }; // where stored
 };
 
 /**
@@ -86,7 +86,7 @@ export const queryMysqlService = async question => {
 
   // Keep the TOP_K highest-scoring chunks as grounding context
   scored.sort((a, b) => b.score - a.score);
-  const topMatches = scored.slice(0, TOP_K);
+  const topMatches = scored.slice(0, TOP_K); // the three top matches
   const bestMatches = topMatches.map(match => match.content);
 
   // Feed all the top chunks to the model as context (array param)
