@@ -1,5 +1,5 @@
 import { executeQuery } from '../../../../db/db.config.js';
-import { chunkText } from '../../../utils/chunk.js';
+import { chunkText } from '../../../utils/gemini.js';
 import { cosineSimilarity } from '../../../utils/cosine.js';
 import {
   generateAnswer,

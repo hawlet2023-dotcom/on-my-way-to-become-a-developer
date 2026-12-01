@@ -1,5 +1,5 @@
 import { Pinecone } from '@pinecone-database/pinecone';
-import { chunkText } from '../../../utils/chunk.js';
+import { chunkText } from '../../../utils/gemini.js';
 import {
   generateAnswer,
   getDocumentEmbedding,
