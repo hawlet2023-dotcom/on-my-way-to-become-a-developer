@@ -1,5 +1,5 @@
 import { ChromaClient } from 'chromadb';
-import { chunkText } from '../../../utils/gemini.js';
+import { chunkText } from '../../../utils/chunk.js';
 import {
   generateAnswer,
   getDocumentEmbedding,

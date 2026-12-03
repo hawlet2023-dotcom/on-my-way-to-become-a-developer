@@ -1,5 +1,5 @@
 import { Pinecone } from '@pinecone-database/pinecone';
-import { chunkText } from '../../../utils/gemini.js';
+import { chunkText } from '../../../utils/chunk.js';
 import {
   generateAnswer,
   getDocumentEmbedding,
@@ -41,68 +41,4 @@ export const ingestPineconeService = async text => {
     error.statusCode = 400;
     throw error;
   }
-
-  const index = getIndex();
-  const vectorsToUpsert = [];
-
-  // Build the list of vectors; keep the original text in metadata so we can
-  // read it back at query time without a separate lookup.
-  for (let i = 0; i < chunks.length; i++) {
-    const chunk = chunks[i];
-    const embedding = await getDocumentEmbedding(chunk);
-
-    vectorsToUpsert.push({
-      id: `chunk-${i}`,
-      values: embedding,
-      metadata: { text: chunk },
-    });
-  }
-
-  // Upsert = insert new vectors or overwrite existing ones with the same id
-  await index.upsert(vectorsToUpsert);
-
-  return { chunkCount: chunks.length, store: 'pinecone', index: indexName };
-};
-
-/**
- * Query: let Pinecone find the single closest vector, then generate an answer.
- * @param {string} question
- */
-export const queryPineconeService = async question => {
-  const index = getIndex();
-  const questionEmbedding = await getQueryEmbedding(question);
-
-  // topK: TOP_K -> the closest matches; includeMetadata -> return stored text
-  const results = await index.query({
-    vector: questionEmbedding,
-    topK: TOP_K,
-    includeMetadata: true,
-  });
-
-  const matches = results.matches ?? [];
-  // Pull the original text out of each match's metadata
-  const bestMatches = matches
-    .map(match => match?.metadata?.text)
-    .filter(Boolean);
-
-  if (bestMatches.length === 0) {
-    const error = new Error(
-      'No documents indexed yet. POST a .txt file to /api/pinecone first.',
-    );
-    error.statusCode = 404;
-    throw error;
-  }
-
-  // Feed all the top chunks to the model as context (array param)
-  const answer = await generateAnswer({ question, context: bestMatches });
-
-  return {
-    question,
-    bestMatches,
-    // Pinecone returns the similarity score directly (higher = closer)
-    score: Number((matches[0].score ?? 0).toFixed(4)), // score of the closest chunk
-    answer,
-    store: 'pinecone',
-    index: indexName,
-  };
-};
+}
