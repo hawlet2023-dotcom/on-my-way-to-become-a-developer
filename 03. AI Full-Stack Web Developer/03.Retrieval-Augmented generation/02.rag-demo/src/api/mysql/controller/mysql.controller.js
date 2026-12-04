@@ -26,21 +26,3 @@ export const postMysqlController = async (req, res, next) => {
   }
 };
 
-/**
- * GET /api/mysql?question=...
- * Query step: answer the user's question using the stored documents.
- */
-export const getMysqlController = async (req, res, next) => {
-  try {
-    const { question } = req.query;
-    const result = await queryMysqlService(question);
-
-    res.status(StatusCodes.OK).json({
-      success: true,
-      message: 'Query answered successfully.',
-      data: result,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
