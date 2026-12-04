@@ -1,6 +1,5 @@
 # 📚 The Theory of RAG (Retrieval-Augmented Generation)
 
-## 🚀 Teaching the AI New Tricks
 
 ## 📖 Overview
 
