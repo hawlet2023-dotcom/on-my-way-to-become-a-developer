@@ -146,3 +146,5 @@ Text:
 
 Embedding:
 "[0.13, -0.44, 0.82, 0.06, ...]"
+RAG vs. Traditional LLM vs. Fine-Tuning – A comparison table.
+Practical Example – How a question travels through a RAG system.
