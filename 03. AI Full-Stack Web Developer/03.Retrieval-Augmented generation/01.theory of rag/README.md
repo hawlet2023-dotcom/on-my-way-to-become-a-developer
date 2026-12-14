@@ -26,7 +26,7 @@ By studying this topic, you will understand:
 
 ---
 
-1. The Problem: Limitations of Traditional LLMs
+### 1. The Problem: Limitations of Traditional LLMs
 
 Traditional LLMs have several limitations:
 
@@ -51,7 +51,7 @@ Fine-tuning means training an existing model further using additional examples.
 
 ---
 
-2. What Is RAG?
+### 2. What Is RAG?
 
 RAG stands for Retrieval-Augmented Generation.
 
@@ -66,7 +66,7 @@ RAG allows AI to use external knowledge without permanently memorizing the infor
 
 ---
 
-3. Core Concepts of RAG
+### 3. Core Concepts of RAG
 
 A. Context Window
 
@@ -93,7 +93,7 @@ Example:
 
 ---
 
-4. RAG Architecture: The Complete Pipeline
+### 4. RAG Architecture: The Complete Pipeline
 
 The RAG architecture consists of six major steps:
 
@@ -147,9 +147,30 @@ Text:
 Embedding:
 "[0.13, -0.44, 0.82, 0.06, ...]"
 Step 4: Storage – Vector databases, Pinecone, ChromaDB, and storing embeddings.
+
 Step 5: Retrieval – Semantic search, similarity scores, and retrieving relevant chunks.
+
 Step 6: Generation – Sending retrieved context to an LLM to generate answers.
+
 Similarity Search – Cosine similarity and how the system finds related information.
+
 Complete RAG Workflow – How all the components work together.
+
 RAG vs. Traditional LLM vs. Fine-Tuning – A comparison table.
+
 Practical Example – How a question travels through a RAG system.
+
+---
+
+## 📝 Additional Learning Notes
+
+A. Important RAG Terminologies
+
+- Corpus: The complete collection of documents or information used as a knowledge source.
+- Vector: A numerical representation of data.
+- Vector Database: A database designed to store and search vector embeddings.
+- Semantic Search: Searching based on the meaning and intent of a query rather than only matching exact keywords.
+- Similarity Score: A numerical value indicating how closely two vectors are related.
+- Metadata: Additional information attached to a document or chunk, such as its source, title, date, or category.
+- Top-K Retrieval: Selecting the K most relevant chunks from the available knowledge base.
+- Prompt: Instructions and information provided to an LLM to guide its response.
