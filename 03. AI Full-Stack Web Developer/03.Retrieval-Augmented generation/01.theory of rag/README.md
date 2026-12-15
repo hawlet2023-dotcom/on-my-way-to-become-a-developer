@@ -173,4 +173,14 @@ A. Important RAG Terminologies
 - Similarity Score: A numerical value indicating how closely two vectors are related.
 - Metadata: Additional information attached to a document or chunk, such as its source, title, date, or category.
 - Top-K Retrieval: Selecting the K most relevant chunks from the available knowledge base.
-- Prompt: Instructions and information provided to an LLM to guide its response.
+- Prompt: Instructions and information provided to an LLM to guide its response
+
+B. Important Differences
+
+Concept| Purpose
+Embedding| Converts text into numerical vectors.
+Vector Database| Stores and searches vectors.
+Semantic Search| Finds information based on meaning.
+Retrieval| Selects relevant information.
+Context Stuffing| Adds retrieved information to the prompt.
+Generation| Produces the final response.
