@@ -184,3 +184,14 @@ Semantic Search| Finds information based on meaning.
 Retrieval| Selects relevant information.
 Context Stuffing| Adds retrieved information to the prompt.
 Generation| Produces the final response.
+
+C. Important Things to Remember
+
+1. RAG does not retrain the LLM every time new information is added.
+2. Embeddings help computers understand relationships between pieces of text.
+3. Chunking affects the quality of retrieved information.
+4. Metadata helps organize and filter documents.
+5. Retrieval quality directly affects the quality of the final answer.
+6. A good RAG system should provide answers grounded in retrieved context.
+7. RAG can still produce incorrect answers if retrieval is poor or the retrieved information is inaccurate.
+
