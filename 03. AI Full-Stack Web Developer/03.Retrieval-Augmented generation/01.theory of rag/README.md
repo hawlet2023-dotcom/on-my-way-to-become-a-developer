@@ -195,3 +195,11 @@ C. Important Things to Remember
 6. A good RAG system should provide answers grounded in retrieved context.
 7. RAG can still produce incorrect answers if retrieval is poor or the retrieved information is inaccurate.
 
+D. Common RAG Challenges
+
+- Poor Chunking: Splitting information in a way that loses important context.
+- Poor Retrieval: Returning irrelevant or incomplete information.
+- Hallucination: Generating unsupported information.
+- Context Limitations: Retrieving more information than the model can process effectively.
+- Outdated Data: Using information that is no longer accurate.
+
