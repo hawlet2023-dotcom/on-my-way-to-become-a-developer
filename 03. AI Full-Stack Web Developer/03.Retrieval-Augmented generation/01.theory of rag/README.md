@@ -1,4 +1,4 @@
-# 📚 The Theory of RAG (Retrieval-Augmented Generation)
+Io# 📚 The Theory of RAG (Retrieval-Augmented Generation)
 
 
 ## 📖 Overview
@@ -207,3 +207,9 @@ E. Key Takeaway
 
 RAG is not simply about connecting an LLM to a database. It is about building a reliable process that collects, organizes, retrieves, and provides relevant information to an LLM so that it can generate more accurate and context-aware answers.
 
+## Types of Retrieval in RAG
+
+1. Dense Retrieval: Uses embeddings to find information based on semantic meaning.
+2. Sparse Retrieval: Uses keyword matching, such as BM25, to find relevant documents.
+3. Hybrid Retrieval: Combines dense and sparse retrieval to improve search results.
+4. Filtered Retrieval: Uses metadata to restrict searches to specific documents, categories, or sources.
