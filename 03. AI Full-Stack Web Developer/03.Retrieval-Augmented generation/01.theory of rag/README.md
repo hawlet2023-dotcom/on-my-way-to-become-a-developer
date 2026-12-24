@@ -213,3 +213,22 @@ RAG is not simply about connecting an LLM to a database. It is about building a 
 2. Sparse Retrieval: Uses keyword matching, such as BM25, to find relevant documents.
 3. Hybrid Retrieval: Combines dense and sparse retrieval to improve search results.
 4. Filtered Retrieval: Uses metadata to restrict searches to specific documents, categories, or sources.
+
+
+## RAG Evaluation
+
+RAG systems need evaluation to determine whether they retrieve relevant information and generate accurate answers.
+
+Important evaluation metrics:
+
+- Precision: Measures how many retrieved results are relevant.
+- Recall: Measures how many relevant results were successfully retrieved.
+- Faithfulness: Measures whether the generated answer is supported by the retrieved context.
+- Answer Relevance: Measures whether the generated answer addresses the user's question.
+- Context Relevance: Measures whether the retrieved information is useful for answering the question.
+
+
+
+
+
+
