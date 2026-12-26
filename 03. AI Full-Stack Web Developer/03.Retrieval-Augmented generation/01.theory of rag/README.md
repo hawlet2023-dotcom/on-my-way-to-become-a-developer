@@ -1,4 +1,4 @@
-Io# 📚 The Theory of RAG (Retrieval-Augmented Generation)
+okIo# 📚 The Theory of RAG (Retrieval-Augmented Generation)
 
 
 ## 📖 Overview
@@ -227,8 +227,20 @@ Important evaluation metrics:
 - Answer Relevance: Measures whether the generated answer addresses the user's question.
 - Context Relevance: Measures whether the retrieved information is useful for answering the question.
 
+##  Reranking
 
+Reranking is the process of reorganizing retrieved documents or chunks according to their relevance to a user's question.
 
+How it works:
+
+1. The retriever finds a group of potentially relevant chunks.
+2. A reranking model evaluates the relationship between each chunk and the question.
+3. The chunks are reordered according to relevance.
+4. The most relevant chunks are passed to the LLM.
+
+Why is reranking important?
+
+It helps improve the quality of retrieved context before generation.
 
 
 
