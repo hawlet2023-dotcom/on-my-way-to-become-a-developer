@@ -242,5 +242,16 @@ Why is reranking important?
 
 It helps improve the quality of retrieved context before generation.
 
+## Advanced RAG Techniques
+
+- Parent-Child Chunking: Retrieves smaller child chunks while preserving access to their larger parent sections.
+- Multi-Vector Retrieval: Represents one document using multiple vectors for different aspects of its content.
+- Self-RAG: Allows an LLM to evaluate when retrieval is needed and assess retrieved information.
+- Corrective RAG (CRAG): Evaluates retrieved information and uses corrective strategies when retrieval quality is poor.
+- Agentic RAG: Uses an AI agent to decide when and how to retrieve information, potentially using multiple tools.
+
+K. Key Takeaway
+
+Building a good RAG system requires more than retrieving documents and sending them to an LLM. Retrieval strategies, query transformation, reranking, and evaluation all contribute to improving the relevance and reliability of generated answers.
 
 
