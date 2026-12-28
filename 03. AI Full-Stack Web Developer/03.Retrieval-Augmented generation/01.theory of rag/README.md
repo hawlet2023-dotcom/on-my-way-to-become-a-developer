@@ -250,8 +250,18 @@ It helps improve the quality of retrieved context before generation.
 - Corrective RAG (CRAG): Evaluates retrieved information and uses corrective strategies when retrieval quality is poor.
 - Agentic RAG: Uses an AI agent to decide when and how to retrieve information, potentially using multiple tools.
 
-K. Key Takeaway
+##  Key Takeaway
 
 Building a good RAG system requires more than retrieving documents and sending them to an LLM. Retrieval strategies, query transformation, reranking, and evaluation all contribute to improving the relevance and reliability of generated answers.
 
+## Query Transformation
+
+Query transformation means modifying or expanding a user's original question to improve retrieval.
+
+Common techniques:
+
+- Query Rewriting: Rephrasing a question to make it clearer.
+- Query Expansion: Adding related terms to the original question.
+- Multi-Query Retrieval: Generating multiple versions of a question and retrieving information using each version.
+- HyDE: Generating a hypothetical answer and using its embedding to search for relevant documents.
 
