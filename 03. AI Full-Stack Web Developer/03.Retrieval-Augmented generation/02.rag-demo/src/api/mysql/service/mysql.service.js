@@ -1,6 +1,6 @@
 import { executeQuery } from '../../../../db/db.config.js';
 import { chunkText } from '../../../utils/chunk.js';
-import { cosineSimilarity } from '../../../utils/cosine.js';
+ import { cosineSimilarity } from '../../../utils/cosine.js';
 import {
     generateAnswer,
     getDocumentEmbedding,
@@ -16,25 +16,29 @@ const TOP_K = 3;
  * @returns {Promise<{chunkCount: number, store: string}>}
  */
 export const ingestMysqlService = async text => {
+    console.log('1. Text length:', text?.length);
     const chunks = chunkText(text);
+    console.log('2. Chunks count:', chunks.length);
     if (chunks.length === 0) {
         const error = new Error('No text chunks found in the uploaded file.');
         error.statusCode = 400;
         throw error;
     }
-
+console.log('3. Truncating table...');
     // Demo behavior: wipe previous data so each upload starts clean
     await executeQuery('TRUNCATE TABLE handbook_pages');
-
+console.log('4. Table truncated. Embedding chunks...');
     // Embed and insert one chunk at a time
     for (const chunk of chunks) {
+        console.log(5. Embedding chunk ${i + 1}/${chunks.length}...);
         const embedding = await getDocumentEmbedding(chunk);
+        console.log(6. Inserting chunk ${i + 1} into MySQL...);
         await executeQuery(
             'INSERT INTO handbook_pages (content, embedding) VALUES (?, ?)',
             [chunk, JSON.stringify(embedding)],
         );
     }
-
+console.log('7. Done!');
     return { chunkCount: chunks.length, store: 'mysql' };
 };
 

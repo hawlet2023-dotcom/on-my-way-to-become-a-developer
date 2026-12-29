@@ -41,4 +41,6 @@ export const ingestPineconeService = async text => {
     error.statusCode = 400;
     throw error;
   }
+
+
 }
