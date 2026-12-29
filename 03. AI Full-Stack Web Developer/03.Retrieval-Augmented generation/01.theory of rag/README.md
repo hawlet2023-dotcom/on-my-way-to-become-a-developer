@@ -1,4 +1,4 @@
-# 📚 The Theory of RAG (Retrieval-Augmented Generation)
+okIo# 📚 The Theory of RAG (Retrieval-Augmented Generation)
 
 
 ## 📖 Overview
@@ -26,7 +26,7 @@ By studying this topic, you will understand:
 
 ---
 
-1. The Problem: Limitations of Traditional LLMs
+### 1. The Problem: Limitations of Traditional LLMs
 
 Traditional LLMs have several limitations:
 
@@ -51,7 +51,7 @@ Fine-tuning means training an existing model further using additional examples.
 
 ---
 
-2. What Is RAG?
+### 2. What Is RAG?
 
 RAG stands for Retrieval-Augmented Generation.
 
@@ -66,7 +66,7 @@ RAG allows AI to use external knowledge without permanently memorizing the infor
 
 ---
 
-3. Core Concepts of RAG
+### 3. Core Concepts of RAG
 
 A. Context Window
 
@@ -93,7 +93,7 @@ Example:
 
 ---
 
-4. RAG Architecture: The Complete Pipeline
+### 4. RAG Architecture: The Complete Pipeline
 
 The RAG architecture consists of six major steps:
 
@@ -146,3 +146,122 @@ Text:
 
 Embedding:
 "[0.13, -0.44, 0.82, 0.06, ...]"
+Step 4: Storage – Vector databases, Pinecone, ChromaDB, and storing embeddings.
+
+Step 5: Retrieval – Semantic search, similarity scores, and retrieving relevant chunks.
+
+Step 6: Generation – Sending retrieved context to an LLM to generate answers.
+
+Similarity Search – Cosine similarity and how the system finds related information.
+
+Complete RAG Workflow – How all the components work together.
+
+RAG vs. Traditional LLM vs. Fine-Tuning – A comparison table.
+
+Practical Example – How a question travels through a RAG system.
+
+---
+
+## 📝 Additional Learning Notes
+
+A. Important RAG Terminologies
+
+- Corpus: The complete collection of documents or information used as a knowledge source.
+- Vector: A numerical representation of data.
+- Vector Database: A database designed to store and search vector embeddings.
+- Semantic Search: Searching based on the meaning and intent of a query rather than only matching exact keywords.
+- Similarity Score: A numerical value indicating how closely two vectors are related.
+- Metadata: Additional information attached to a document or chunk, such as its source, title, date, or category.
+- Top-K Retrieval: Selecting the K most relevant chunks from the available knowledge base.
+- Prompt: Instructions and information provided to an LLM to guide its response
+
+B. Important Differences
+
+Concept| Purpose
+Embedding| Converts text into numerical vectors.
+Vector Database| Stores and searches vectors.
+Semantic Search| Finds information based on meaning.
+Retrieval| Selects relevant information.
+Context Stuffing| Adds retrieved information to the prompt.
+Generation| Produces the final response.
+
+C. Important Things to Remember
+
+1. RAG does not retrain the LLM every time new information is added.
+2. Embeddings help computers understand relationships between pieces of text.
+3. Chunking affects the quality of retrieved information.
+4. Metadata helps organize and filter documents.
+5. Retrieval quality directly affects the quality of the final answer.
+6. A good RAG system should provide answers grounded in retrieved context.
+7. RAG can still produce incorrect answers if retrieval is poor or the retrieved information is inaccurate.
+
+D. Common RAG Challenges
+
+- Poor Chunking: Splitting information in a way that loses important context.
+- Poor Retrieval: Returning irrelevant or incomplete information.
+- Hallucination: Generating unsupported information.
+- Context Limitations: Retrieving more information than the model can process effectively.
+- Outdated Data: Using information that is no longer accurate.
+
+E. Key Takeaway
+
+RAG is not simply about connecting an LLM to a database. It is about building a reliable process that collects, organizes, retrieves, and provides relevant information to an LLM so that it can generate more accurate and context-aware answers.
+
+## Types of Retrieval in RAG
+
+1. Dense Retrieval: Uses embeddings to find information based on semantic meaning.
+2. Sparse Retrieval: Uses keyword matching, such as BM25, to find relevant documents.
+3. Hybrid Retrieval: Combines dense and sparse retrieval to improve search results.
+4. Filtered Retrieval: Uses metadata to restrict searches to specific documents, categories, or sources.
+
+
+## RAG Evaluation
+
+RAG systems need evaluation to determine whether they retrieve relevant information and generate accurate answers.
+
+Important evaluation metrics:
+
+- Precision: Measures how many retrieved results are relevant.
+- Recall: Measures how many relevant results were successfully retrieved.
+- Faithfulness: Measures whether the generated answer is supported by the retrieved context.
+- Answer Relevance: Measures whether the generated answer addresses the user's question.
+- Context Relevance: Measures whether the retrieved information is useful for answering the question.
+
+##  Reranking
+
+Reranking is the process of reorganizing retrieved documents or chunks according to their relevance to a user's question.
+
+How it works:
+
+1. The retriever finds a group of potentially relevant chunks.
+2. A reranking model evaluates the relationship between each chunk and the question.
+3. The chunks are reordered according to relevance.
+4. The most relevant chunks are passed to the LLM.
+
+Why is reranking important?
+
+It helps improve the quality of retrieved context before generation.
+
+## Advanced RAG Techniques
+
+- Parent-Child Chunking: Retrieves smaller child chunks while preserving access to their larger parent sections.
+- Multi-Vector Retrieval: Represents one document using multiple vectors for different aspects of its content.
+- Self-RAG: Allows an LLM to evaluate when retrieval is needed and assess retrieved information.
+- Corrective RAG (CRAG): Evaluates retrieved information and uses corrective strategies when retrieval quality is poor.
+- Agentic RAG: Uses an AI agent to decide when and how to retrieve information, potentially using multiple tools.
+
+##  Key Takeaway
+
+Building a good RAG system requires more than retrieving documents and sending them to an LLM. Retrieval strategies, query transformation, reranking, and evaluation all contribute to improving the relevance and reliability of generated answers.
+
+## Query Transformation
+
+Query transformation means modifying or expanding a user's original question to improve retrieval.
+
+Common techniques:
+
+- Query Rewriting: Rephrasing a question to make it clearer.
+- Query Expansion: Adding related terms to the original question.
+- Multi-Query Retrieval: Generating multiple versions of a question and retrieving information using each version.
+- HyDE: Generating a hypothetical answer and using its embedding to search for relevant documents.
+

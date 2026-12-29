@@ -147,3 +147,10 @@ Text:
 
 Embedding:
 "[0.13, -0.44, 0.82, 0.06, ...]"
+Step 4: Storage – Vector databases, Pinecone, ChromaDB, and storing embeddings.
+
+Step 5: Retrieval – Semantic search, similarity scores, and retrieving relevant chunks.
+
+Step 6: Generation – Sending retrieved context to an LLM to generate answers.
+
+Similarity Search – Cosine similarity and how the system finds related information.
