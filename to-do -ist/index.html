@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>to-do-list</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+      <div class="list">
+        <h2>to-do-list <img src="images/icon.avif" alt="list image"></h2>
+       <div class="text">
+        <input type="text" id="box" placeholder="Add your lists">
+        <button onclick="addTask()">Add</button>
+       </div>
+       <div class="counter">
+    <p>Total: <span id="total">0</span></p>
+    <p>Completed: <span id="completed">0</span></p>
+    <p>Remaining: <span id="remaining">0</span></p>
+</div>
+
+<div class="filters">
+    <button onclick="showAll()">All</button>
+    <button onclick="showCompleted()">Completed</button>
+    <button onclick="showPending()">Pending</button>
+</div>
+       <ul id="order">
+        <!-- <li class="seen">task 1</li>
+        <li>task 2</li>
+        <li>task 3</li>
+        <li>task 4</li> -->
+       </ul>
+      </div>
+ </div>
+ <script src="script.js"></script>
+</body>
+</html>
