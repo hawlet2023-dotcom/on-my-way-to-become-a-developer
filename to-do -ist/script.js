@@ -19,3 +19,19 @@ function addTask() {
     saveData()
      updateCounter();
 }
+order.addEventListener('click', function(e) {
+
+    if (e.target.tagName === 'BUTTON') {
+        e.target.parentElement.remove();
+        saveData();
+        updateCounter();
+       
+    }
+
+    else if (e.target.tagName ==='LI') {
+        e.target.classList.toggle('seen');
+        saveData();
+        updateCounter();
+    }
+
+}, false);
