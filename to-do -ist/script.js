@@ -35,3 +35,28 @@ order.addEventListener('click', function(e) {
     }
 
 }, false);
+
+function saveData(){
+    localStorage.setItem('data', order.innerHTML)
+}
+function showTask(){
+    order.innerHTML = localStorage.getItem('data')
+}showTask()
+updateCounter();
+
+function updateCounter() {
+    let tasks = order.querySelectorAll('li');
+    let completedTasks = order.querySelectorAll('li.seen');
+
+    total.innerHTML = tasks.length;
+    completed.innerHTML = completedTasks.length;
+    remaining.innerHTML = tasks.length - completedTasks.length;
+}  saveData()
+updateCounter();
+function showAll() {
+    let tasks = order.querySelectorAll('li');
+
+    tasks.forEach(function(task) {
+        task.style.display = 'block';
+    });
+}
